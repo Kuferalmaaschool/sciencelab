@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> صديقات المختبر - مدرسة كفر  الماء الثانويه للبنات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --c1: #0A1931;
+            --c2: #1A3D63;
+            --c3: #4A7FA7;
+            --c4: #B3CFE5;
+            --c5: #F6FAFD;
+            --text-color: #222;
+            --section-bg: #e3f2fd; 
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            background: var(--c5);
+            color: var(--text-color);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .dark {
+            --c5: #111;
+            --text-color: #eee;
+            --section-bg: #1e2a38;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: var(--c1);
+            color: white;
+        }
+
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo img { width: 3.2rem; height: 3.2rem; border-radius: 50%; }
+
+        .controls button {
+            margin: 0.2rem;
+            padding: 0.5rem 0.7rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: var(--c4);
+            font-weight: bold;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 1rem;
+            background: var(--c2);
+        }
+
+        .navbar a {
+            text-decoration: none; 
+            background: var(--c4);
+            color: var(--c1);
+            padding: 0.6rem 1rem; 
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background: var(--c1);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .active-page {
+            background: white !important;
+            color: var(--c1) !important;
+            box-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        .container { padding: 2rem; max-width: 1000px; margin: auto; }
+
+        .intro-card {
+            background: var(--section-bg);
+            border-radius: 30px;
+            border-right: 8px solid var(--c3);
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .member-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 25px;
+            text-align: center;
+            border: 3px solid var(--c4);
+            transition: 0.3s;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .dark .member-item { background: #1e2a38; border-color: var(--c3); }
+
+        .member-item:hover { 
+            border-color: var(--c1); 
+            transform: translateY(-8px);
+            background: var(--c4);
+        }
+
+        .member-title {
+            font-weight: bold;
+            color: var(--c1);
+            display: block;
+            font-size: 1.2rem;
+            margin-top: 15px;
+        }
+        .dark .member-title { color: var(--c4); }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 95%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            text-align: center;
+            position: relative;
+            animation: slideDown 0.4s ease;
+        }
+        .dark .modal-content { background-color: #0A1931; color: white; }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px; left: 15px;
+            font-size: 25px;
+            cursor: pointer;
+            color: var(--c1);
+        }
+        .dark .close-btn { color: white; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid var(--c4);
+            text-align: center;
+        }
+        th { background-color: var(--c3); color: white; }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--c1);
+            color: white;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body onload="initLanguage()">
+
+<header>
+    <div class="logo">
+        <img src="logo.png" alt="Logo">
+        <h3 data-ar="نادي رواد العلوم - مدرسة كفر الماء الثانوية الشاملة للبنات" data-en="Science Pioneers Club">نادي رواد العلوم - مدرسة كفر الماء</h3>
+    </div>
+    <div class="controls">
+        <button onclick="toggleLang()">EN</button>
+        <button onclick="toggleDark()">🌙</button>
+        <button onclick="fontSize(1)">A+</button>
+        <button onclick="fontSize(-1)">A-</button>
+    </div>
+</header>
+
+<div class="navbar">
+    <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+    <a href="lab_friends.html" class="active-page" data-ar=" صديقات المختبر" data-en="Lab Friends Club">نادي صديقات المختبر</a>
+    <a href="gallery.html" data-ar="معرض الصور" data-en="Gallery">معرض الصور</a>
+    <a href="tools.html" data-ar="الادوات المخبرية" data-en="Lab Tools">الادوات المخبرية</a>
+    <a href="safety.html" data-ar="ارشادات السلامة" data-en="Safety">ارشادات السلامة</a>
+    <a href="feedback.html" data-ar="رأيك يهمنا" data-en="Feedback">رأيك يهمنا</a>
+</div>
+
+<div class="container">
+    <div class="intro-card">
+        <h2 data-ar="حول نادي صديقات المختبر" data-en="About Lab Friends Club">حول نادي صديقات المختبر</h2>
+        <p data-ar="نادي صديقات المختبر هو مجتمع تطوعي يجمع الطالبات المبدعات والشغوفات بالعلوم. يهدف النادي إلى تنظيم الأدوات، والمشاركة في تحضير التجارب العلمية، ونشر ثقافة السلامة المخبرية بين الزميلات."
+           data-en="The Lab Friends Club is a volunteer community for students passionate about science. The club aims to organize tools, prepare experiments, and promote safety.">
+        </p>
+    </div>
+
+    <h2 style="text-align: center; color: var(--c1);" data-ar="الهيكل التنظيمي للنادي (اضغط للعرض)" data-en="Club Structure (Click to View)">الهيكل التنظيمي للنادي (اضغط للعرض)</h2>
+    
+    <div class="members-grid">
+        <div class="member-item" onclick="openModal('teachers')">
+            <div style="font-size: 50px;">👩‍🏫</div>
+            <span class="member-title" data-ar="المعلمات المشرفات" data-en="Supervisor Teachers">المعلمات المشرفات</span>
+            <small data-ar="اضغط لرؤية الأسماء" data-en="Click to see names"></small>
+        </div>
+
+        <div class="member-item" onclick="openModal('students')">
+            <div style="font-size: 50px;">👩‍🎓</div>
+            <span class="member-title" data-ar="عضوات النادي (الطالبات)" data-en="Student Members">عضوات النادي (الطالبات)</span>
+            <small data-ar="اضغط لرؤية القائمة" data-en="Click to see list"></small>
+        </div>
+    </div>
+</div>
+
+<div id="nameModal" class="modal" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <span class="close-btn" onclick="document.getElementById('nameModal').style.display='none'">&times;</span>
+        <h3 id="modalTitle"></h3>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<footer>© 2026 مدرسة كفر الماء الثانوية الشاملة للبنات</footer>
+
+<script>
+    const clubData = {
+        teachers: {
+            titleAr: "المعلمات المشرفات",
+            titleEn: "Supervisor Teachers",
+            contentAr: "<ul><li>المعلمة: صفاء العوض</li><li>المعلمة: هيفاء قرقز</li></ul>",
+            contentEn: "<ul><li>Teacher: Safaa Al-Awad</li><li>Teacher: Haifa Qarqaz</li></ul>"
+        },
+        students: {
+            titleAr: "قائمة الطالبات المبدعات",
+            titleEn: "Student Members List",
+            contentAr: `
+                <table>
+                    <tr><th>#</th><th>الاسم</th><th>الصف</th></tr>
+                    <tr><td>1</td><td>فرح مصعب بني ياسين</td><td>تاسع أ</td></tr>
+                    <tr><td>2</td><td>ملك محمود الياسين</td><td>تاسع أ</td></tr>
+                    <tr><td>3</td><td>ليان موفق بني ياسين</td><td>تاسع أ</td></tr>
+                    <tr><td>4</td><td>شهد محمد بني دومي</td><td>تاسع أ</td></tr>
+                    <tr><td>5</td><td>حلا لؤي علوان</td><td>تاسع أ</td></tr>
+                    <tr><td>6</td><td>غزل زكريا الشقيرات</td><td>تاسع أ</td></tr>
+                    <tr><td>7</td><td>المى علي الشقيرات</td><td>ثامن أ</td></tr>
+                    <tr><td>8</td><td>شهد محمد بني ياسين</td><td>ثامن أ</td></tr>
+                    <tr><td>9</td><td>لجين عبد الرحمن بني ياسين</td><td>ثامن أ</td></tr>
+                    <tr><td>10</td><td>يارا هاني الخطيب</td><td>ثامن ب</td></tr>
+                    <tr><td>11</td><td>مجد حكمة بني ياسين</td><td>ثامن ب</td></tr>
+                    <tr><td>12</td><td>سلمى حسين مساعده</td><td>ثامن ب</td></tr>
+                    <tr><td>13</td><td>رغد محمد بني ياسين</td><td>سابع أ</td></tr>
+                    <tr><td>14</td><td>شهد محمد بني ياسين</td><td>سابع أ</td></tr>
+                    <tr><td>15</td><td>غنى عبد الله بني دومي</td><td>سابع ب</td></tr>
+                </table>`,
+            contentEn: `
+                <table>
+                    <tr><th>#</th><th>Name</th><th>Grade</th></tr>
+                    <tr><td>1</td><td>Farah Mosa Bani Yaseen</td><td>9th A</td></tr>
+                    <tr><td>2</td><td>Malak Mahmoud Al-Yaseen</td><td>9th A</td></tr>
+                    <tr><td>3</td><td>Layan Mowafaq Bani Yaseen</td><td>9th A</td></tr>
+                    <tr><td>4</td><td>Shahd Mohammad Bani Doumi</td><td>9th A</td></tr>
+                    <tr><td>5</td><td>Hala Loay Alwan</td><td>9th A</td></tr>
+                    <tr><td>6</td><td>Ghazal Zakaria Al-Shuqairat</td><td>9th A</td></tr>
+                    <tr><td>7</td><td>Alma Ali Al-Shuqairat</td><td>8th A</td></tr>
+                    <tr><td>8</td><td>Shahd Mohammad Bani Yaseen</td><td>8th A</td></tr>
+                    <tr><td>9</td><td>Lujain Abdul Rahman Bani Yaseen</td><td>8th A</td></tr>
+                    <tr><td>10</td><td>Yara Hani Al-Khateeb</td><td>8th B</td></tr>
+                    <tr><td>11</td><td>Majd Hikmat Bani Yaseen</td><td>8th B</td></tr>
+                    <tr><td>12</td><td>Salma Hussein Mosa'deh</td><td>8th B</td></tr>
+                    <tr><td>13</td><td>Raghad Mohammad Bani Yaseen</td><td>7th A</td></tr>
+                    <tr><td>14</td><td>Shahd Mohammad Bani Yaseen</td><td>7th A</td></tr>
+                    <tr><td>15</td><td>Ghina Abdullah Bani Doumi</td><td>7th B</td></tr>
+                </table>`
+        }
+    };
+
+    function openModal(type) {
+        const modal = document.getElementById('nameModal');
+        const title = document.getElementById('modalTitle');
+        const body = document.getElementById('modalBody');
+        title.innerText = (lang === 'ar') ? clubData[type].titleAr : clubData[type].titleEn;
+        body.innerHTML = (lang === 'ar') ? clubData[type].contentAr : clubData[type].contentEn;
+        modal.style.display = 'flex';
+    }
+
+    function closeModal(event) {
+        document.getElementById('nameModal').style.display = 'none';
+    }
+
+    let lang = 'ar';
+    function initLanguage() { updateTexts(); }
+    function toggleLang() {
+        lang = (lang === 'ar') ? 'en' : 'ar';
+        updateTexts();
+    }
+    function updateTexts() {
+        document.querySelectorAll('[data-ar]').forEach(el => {
+            el.innerText = el.getAttribute('data-' + lang);
+        });
+        document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    }
+
+    function toggleDark() { document.body.classList.toggle("dark"); }
+
+    let baseSize = 16;
+    function fontSize(change) {
+        baseSize += change;
+        document.documentElement.style.fontSize = baseSize + "px";
+    }
+</script>
+
+</body>
+</html>

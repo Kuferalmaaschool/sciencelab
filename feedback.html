@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رأيك يهمنا - نادي رواد العلوم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --c1: #0A1931; --c2: #1A3D63; --c3: #4A7FA7; --c4: #B3CFE5; --c5: #F6FAFD;
+            --text-color: #222; --section-bg: #e3f2fd;
+        }
+        body { margin: 0; font-family: 'Cairo', sans-serif; background: var(--c5); color: var(--text-color); transition: 0.3s; }
+        .dark { --c5: #111; --text-color: #eee; --section-bg: #1e2a38; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; background: var(--c1); color: white; }
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo img { width: 3.2rem; height: 3.2rem; border-radius: 50%; }
+        .controls button { margin: 0.2rem; padding: 0.5rem 0.7rem; border: none; border-radius: 8px; cursor: pointer; background: var(--c4); font-weight: bold; }
+        .navbar { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; padding: 1rem; background: var(--c2); }
+        .navbar a { text-decoration: none; background: var(--c4); color: var(--c1); padding: 0.6rem 1rem; border-radius: 25px; font-size: 0.9rem; font-weight: bold; transition: 0.3s; }
+        .navbar a:hover { background: var(--c1); color: white; transform: scale(1.05); }
+        .active-page { background: white !important; color: var(--c1) !important; }
+        .container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        .feedback-card { background: var(--section-bg); padding: 2.5rem; border-radius: 30px; border: 4px solid var(--c3); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: var(--c1); margin-bottom: 1.5rem; }
+        .dark h2 { color: var(--c4); }
+        .form-group { margin-bottom: 1.2rem; text-align: right; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+        input, textarea { width: 100%; padding: 0.8rem; border: 2px solid var(--c4); border-radius: 12px; font-family: 'Cairo', sans-serif; background: white; box-sizing: border-box; }
+        .rating { display: flex; flex-direction: row-reverse; justify-content: center; font-size: 2.5rem; margin: 10px 0; }
+        .rating input { display: none; }
+        .rating label { color: #ccc; cursor: pointer; transition: 0.2s; }
+        .rating input:checked ~ label, .rating label:hover, .rating label:hover ~ label { color: #FFD700; }
+        .submit-btn { width: 100%; padding: 1rem; background: var(--c1); color: white; border: none; border-radius: 50px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 1rem; }
+        .submit-btn:disabled { background: #ccc; cursor: not-allowed; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); display: none; justify-content: center; align-items: center; z-index: 1000; }
+        .modal-box { background: white; padding: 2rem; border-radius: 20px; text-align: center; max-width: 400px; width: 85%; border: 4px solid var(--c3); }
+        .dark .modal-box { background: var(--c1); color: white; }
+        .close-btn { margin-top: 1.2rem; padding: 0.6rem 2rem; background: var(--c3); color: white; border: none; border-radius: 20px; cursor: pointer; font-weight: bold; }
+        footer { text-align: center; padding: 1.5rem; background: var(--c1); color: white; margin-top: 2rem; }
+    </style>
+</head>
+<body onload="initLanguage()">
+
+<header>
+    <div class="logo">
+        <img src="logo.png" alt="Logo">
+        <h3 data-ar="نادي رواد العلوم - مدرسة كفر الماء" data-en="Science Pioneers Club">نادي رواد العلوم - مدرسة كفر الماء</h3>
+    </div>
+    <div class="controls">
+        <button onclick="toggleLang()">EN</button>
+        <button onclick="toggleDark()">🌙</button>
+        <button onclick="fontSize(1)">A+</button>
+        <button onclick="fontSize(-1)">A-</button>
+    </div>
+</header>
+
+<div class="navbar">
+    <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+    <a href="lab_friends.html" data-ar="نادي صديقات المختبر" data-en="Lab Friends Club">نادي صديقات المختبر</a>
+    <a href="gallery.html" data-ar="معرض الصور" data-en="Gallery">معرض الصور</a>
+    <a href="tools.html" data-ar="الأدوات المخبرية" data-en="Lab Tools">الأدوات المخبرية</a>
+    <a href="safety.html" data-ar="إرشادات السلامة" data-en="Safety">إرشادات السلامة</a>
+    <a href="feedback.html" class="active-page" data-ar="رأيك يهمنا" data-en="Feedback">رأيك يهمنا</a>
+</div>
+
+<div class="container">
+    <div class="feedback-card">
+        <h2 data-ar="يسعدنا سماع رأيك وتقييمك" data-en="We value your feedback & rating">يسعدنا سماع رأيك وتقييمك</h2>
+        
+        <form id="feedbackForm" action="https://formspree.io/f/YOUR_ID" method="POST" onsubmit="handleSubmit(event)">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="form-group">
+                    <label data-ar="الاسم:" data-en="Name:">الاسم:</label>
+                    <input type="text" name="الاسم" data-ar="اسمك" data-en="Your name" placeholder="اسمك" required>
+                </div>
+                <div class="form-group">
+                    <label data-ar="العمر:" data-en="Age:">العمر:</label>
+                    <input type="number" name="العمر" data-ar="عمرك" data-en="Age" placeholder="عمرك">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label data-ar="رقم الهاتف:" data-en="Phone:">رقم الهاتف:</label>
+                <input type="tel" name="الهاتف" pattern="07[789][0-9]{7}" maxlength="10" placeholder="07XXXXXXXX" required>
+            </div>
+
+            <div class="form-group">
+                <label data-ar="تقييمك للنادي:" data-en="Your Rating:">تقييمك للنادي:</label>
+                <div class="rating">
+                    <input type="radio" name="التقييم" value="5" id="star5"><label for="star5">★</label>
+                    <input type="radio" name="التقييم" value="4" id="star4"><label for="star4">★</label>
+                    <input type="radio" name="التقييم" value="3" id="star3"><label for="star3">★</label>
+                    <input type="radio" name="التقييم" value="2" id="star2"><label for="star2">★</label>
+                    <input type="radio" name="التقييم" value="1" id="star1"><label for="star1">★</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label data-ar="ملاحظاتك:" data-en="Notes:">ملاحظاتك:</label>
+                <textarea name="الملاحظات" rows="3" data-ar="اكتب هنا..." data-en="Write here..." placeholder="اكتب هنا..."></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn" class="submit-btn" data-ar="إرسال" data-en="Send">إرسال</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="thanksModal">
+    <div class="modal-box">
+        <h3 data-ar="شكراً لك! ❤️" data-en="Thank You! ❤️">شكراً لك! ❤️</h3>
+        <p data-ar="تم إرسال رأيك بنجاح، شكراً للمشاركة." data-en="Your feedback has been sent successfully."></p>
+        <button class="close-btn" onclick="closeModal()">تم / OK</button>
+    </div>
+</div>
+
+<footer>© 2026 مدرسة كفر الماء الثانوية الشاملة للبنات</footer>
+
+<script>
+    let lang = 'ar';
+    function initLanguage() { updateTexts(); }
+    function toggleLang() { lang = (lang === 'ar') ? 'en' : 'ar'; updateTexts(); }
+    function updateTexts() {
+        document.querySelectorAll('[data-ar]').forEach(el => {
+            let txt = el.getAttribute('data-' + lang);
+            if(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.placeholder = txt;
+            else el.innerText = txt;
+        });
+        document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    }
+    function toggleDark() { document.body.classList.toggle("dark"); }
+    let baseSize = 16;
+    function fontSize(change) { baseSize += change; document.documentElement.style.fontSize = baseSize + "px"; }
+
+    async function handleSubmit(event) {
+        event.preventDefault();
+        const form = event.target;
+        const btn = document.getElementById('submitBtn');
+        const status = (lang === 'ar') ? "جاري الإرسال..." : "Sending...";
+        
+        btn.disabled = true;
+        btn.innerText = status;
+
+        const data = new FormData(form);
+        const response = await fetch(form.action, {
+            method: form.method,
+            body: data,
+            headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+            document.getElementById('thanksModal').style.display = 'flex';
+            form.reset();
+        } else {
+            alert("حدث خطأ، يرجى المحاولة لاحقاً");
+        }
+        btn.disabled = false;
+        updateTexts();
+    }
+
+    function closeModal() { document.getElementById('thanksModal').style.display = 'none'; }
+</script>
+
+</body>
+</html>

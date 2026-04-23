@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأدوات المخبرية - نادي رواد العلوم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --c1: #0A1931;
+            --c2: #1A3D63;
+            --c3: #4A7FA7;
+            --c4: #B3CFE5;
+            --c5: #F6FAFD;
+            --text-color: #222;
+            --section-bg: #e3f2fd; 
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            background: var(--c5);
+            color: var(--text-color);
+            transition: 0.3s;
+        }
+
+        .dark {
+            --c5: #111;
+            --text-color: #eee;
+            --section-bg: #1e2a38;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: var(--c1);
+            color: white;
+        }
+
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo img { width: 3.2rem; height: 3.2rem; border-radius: 50%; }
+
+        .controls button {
+            margin: 0.2rem;
+            padding: 0.5rem 0.7rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: var(--c4);
+            font-weight: bold;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 1rem;
+            background: var(--c2);
+        }
+
+        .navbar a {
+            text-decoration: none; 
+            background: var(--c4);
+            color: var(--c1);
+            padding: 0.6rem 1rem; 
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background: var(--c1);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .active-page {
+            background: white !important;
+            color: var(--c1) !important;
+        }
+
+        .container { padding: 2rem; max-width: 1200px; margin: auto; }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .page-title h1 { color: var(--c1); font-size: 2.2rem; }
+        .dark .page-title h1 { color: var(--c4); }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .tool-card {
+            background: var(--section-bg);
+            border-radius: 20px;
+            border: 2px solid var(--c3);
+            overflow: hidden;
+            transition: 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+            border-color: var(--c1);
+        }
+
+        .tool-img {
+            width: 100%;
+            height: 220px;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 2px solid var(--c4);
+        }
+
+        .tool-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .tool-info {
+            padding: 1.2rem;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .tool-info h3 {
+            margin: 0 0 10px 0;
+            color: var(--c1);
+            font-size: 1.2rem;
+        }
+        .dark .tool-info h3 { color: var(--c4); }
+
+        .tool-info p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--c1);
+            color: white;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 600px) {
+            .tools-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body onload="initLanguage()">
+
+<header>
+    <div class="logo">
+        <img src="logo.png" alt="Logo">
+        <h3 data-ar="نادي رواد العلوم - مدرسة كفر الماء الثانويه للبنات" data-en="Science Pioneers Club">نادي رواد العلوم - مدرسة كفر الماء</h3>
+    </div>
+    <div class="controls">
+        <button onclick="toggleLang()">EN</button>
+        <button onclick="toggleDark()">🌙</button>
+        <button onclick="fontSize(1)">A+</button>
+        <button onclick="fontSize(-1)">A-</button>
+    </div>
+</header>
+
+<div class="navbar">
+    <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+    <a href="lab_friends.html" data-ar="نادي صديقات المختبر" data-en="Lab Friends Club">نادي صديقات المختبر</a>
+    <a href="gallery.html" data-ar="معرض الصور" data-en="Gallery">معرض الصور</a>
+    <a href="tools.html" class="active-page" data-ar="الأدوات المخبرية" data-en="Lab Tools">الأدوات المخبرية</a>
+    <a href="safety.html" data-ar="إرشادات السلامة" data-en="Safety">إرشادات السلامة</a>
+    <a href="feedback.html" data-ar="رأيك يهمنا" data-en="Feedback">رأيك يهمنا</a>
+</div>
+
+<div class="container">
+    <div class="page-title">
+        <h1 data-ar="دليل الأدوات والمعدات المخبرية" data-en="Lab Tools Guide">دليل الأدوات والمعدات المخبرية</h1>
+        <p data-ar="تعرف على الأدوات المستخدمة في تجاربنا العلمية ووظيفة كل منها" data-en="Learn about the tools used in our experiments and their functions"></p>
+    </div>
+
+    <div class="tools-grid">
+        
+        <div class="tool-card">
+            <div class="tool-img"><img src="المجهر.jpg" alt="Microscope"></div>
+            <div class="tool-info">
+                <h3 data-ar="المجهر (Microscope)" data-en="Microscope">المجهر (Microscope)</h3>
+                <p data-ar="يستخدم لتكبير الأجسام الدقيقة التي لا تُرى بالعين المجردة." data-en="Used to magnify minute objects that cannot be seen with the naked eye."></p>
+            </div>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-img"><img src="ميزات الكتروني.jpg" alt="Electronic Balance"></div>
+            <div class="tool-info">
+                <h3 data-ar="الميزان الإلكتروني" data-en="Electronic Balance">الميزان الإلكتروني</h3>
+                <p data-ar="يستخدم لقياس الكتلة بدقة عالية." data-en="Used to measure mass with high precision."></p>
+            </div>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-img"><img src="الهاون والمطرقه.jpg" alt="Safety Goggles"></div>
+            <div class="tool-info">
+                <h3 data-ar="النظارات الواقية" data-en="Safety Goggles">الهاون والمدقة</h3>
+                <p data-ar="يستخدم لطحن المواد الصلبة وتحويلها الى مسحوق." data-en="Used to protect the eyes from chemical splashes during experiments."></p>
+            </div>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-img"><img src="كأس زجاجي.jpg" alt="Beaker"></div>
+            <div class="tool-info">
+                <h3 data-ar="الكأس الزجاجي (Beaker)" data-en="Beaker">الكأس الزجاجي (Beaker)</h3>
+                <p data-ar="يستخدم لخلط السوائل وقياس كميات تقريبية منها." data-en="Used for mixing liquids and measuring approximate amounts."></p>
+            </div>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-img"><img src="السحاحة.jpg" alt="Burette"></div>
+            <div class="tool-info">
+                <h3 data-ar="السحاحة (Burette)" data-en="Burette">السحاحة (Burette)</h3>
+                <p data-ar="تستخدم لقياس وصب السوائل بدقة عالية خاصة في المعايرة." data-en="Used for precise measurement and pouring in titration."></p>
+            </div>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-img"><img src="حامل انبوب الاختبار.jpg" alt="Test Tube Rack"></div>
+            <div class="tool-info">
+                <h3 data-ar="حامل أنابيب الاختبار" data-en="Test Tube Rack">حامل أنابيب الاختبار</h3>
+                <p data-ar="يستخدم لحمل وتنظيم أنابيب الاختبار بشكل رأسي أثناء التجربة." data-en="Used to hold and organize test tubes vertically during experiments."></p>
+            </div>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-img"><img src="انبوب الاختبار.jpg" alt="Test Tube"></div>
+            <div class="tool-info">
+                <h3 data-ar="أنبوب الاختبار" data-en="Test Tube">أنبوب الاختبار</h3>
+                <p data-ar="يستخدم لاحتواء التفاعلات الكيميائية الصغيرة واختبار العينات." data-en="Used to hold small chemical reactions and test samples."></p>
+            </div>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-img"><img src="ملقاط.jpg" alt="Test Tube Holder"></div>
+            <div class="tool-info">
+                <h3 data-ar="ملقط الأنابيب" data-en="Test Tube Holder">ملقط الأنابيب</h3>
+                <p data-ar="يستخدم لمسك أنبوب الاختبار بأمان خاصة عند التسخين." data-en="Used to hold test tubes safely, especially during heating."></p>
+            </div>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-img"><img src="زجاجة الغسيل.jpg" alt="Test Tube Brush"></div>
+            <div class="tool-info">
+                <h3 data-ar="فرشاة أنابيب الاختبار" data-en="Test Tube Brush">زجاجة الغسيل</h3>
+                <p data-ar="تستخدم لتنظيف الأنابيب والأدوات الزجاجية الضيقة بعد الاستخدام." data-en="Used for cleaning test tubes and narrow glassware after use."></p>
+            </div>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-img"><img src="الدورق.jpg" alt="Flask"></div>
+            <div class="tool-info">
+                <h3 data-ar="الدورق (Flask)" data-en="Flask">الدورق (Flask)</h3>
+                <p data-ar="يستخدم لحفظ المحاليل وتفاعلات المعايرة والتسخين." data-en="Used for holding solutions, titration, and heating."></p>
+            </div>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-img"><img src="القطارة.jpg" alt="Dropper"></div>
+            <div class="tool-info">
+                <h3 data-ar="القطارة (Dropper)" data-en="Dropper">القطارة (Dropper)</h3>
+                <p data-ar="تستخدم لنقل كميات صغيرة جداً من السوائل على شكل قطرات." data-en="Used to transfer very small amounts of liquids drop by drop."></p>
+            </div>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-img"><img src="الشريحة الزجاجية.jpg" alt="Microscope Slide"></div>
+            <div class="tool-info">
+                <h3 data-ar="الشريحة الزجاجية" data-en="Microscope Slide">الشريحة الزجاجية</h3>
+                <p data-ar="تستخدم لوضع العينات الدقيقة لفحصها تحت المجهر." data-en="Used to hold specimens for microscopic examination."></p>
+            </div>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-img"><img src="طبق بيتري.jpg" alt="Petri Dish"></div>
+            <div class="tool-info">
+                <h3 data-ar="طبق بتري" data-en="Petri Dish">طبق بتري</h3>
+                <p data-ar="يستخدم لزراعة البكتيريا والكائنات الدقيقة ودراستها." data-en="Used for culturing and studying bacteria and microorganisms."></p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    © 2026 مدرسة كفر الماء الثانوية الشاملة للبنات - مختبر العلوم
+</footer>
+
+<script>
+    let lang = 'ar';
+    function initLanguage() { updateTexts(); }
+    function toggleLang() {
+        lang = (lang === 'ar') ? 'en' : 'ar';
+        updateTexts();
+    }
+    function updateTexts() {
+        document.querySelectorAll('[data-ar]').forEach(el => {
+            el.innerText = el.getAttribute('data-' + lang);
+        });
+        document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    }
+
+    function toggleDark() { document.body.classList.toggle("dark"); }
+
+    let baseSize = 16;
+    function fontSize(change) {
+        baseSize += change;
+        document.documentElement.style.fontSize = baseSize + "px";
+    }
+</script>
+
+</body>
+</html>

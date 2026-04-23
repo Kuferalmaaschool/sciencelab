@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إرشادات السلامة العامة - نادي رواد العلوم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --c1: #0A1931;
+            --c2: #1A3D63;
+            --c3: #4A7FA7;
+            --c4: #B3CFE5;
+            --c5: #F6FAFD;
+            --text-color: #222;
+            --section-bg: #e3f2fd; 
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            background: var(--c5);
+            color: var(--text-color);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .dark {
+            --c5: #111;
+            --text-color: #eee;
+            --section-bg: #1e2a38;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: var(--c1);
+            color: white;
+        }
+
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo img { width: 3.2rem; height: 3.2rem; border-radius: 50%; }
+
+        .controls button {
+            margin: 0.2rem;
+            padding: 0.5rem 0.7rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: var(--c4);
+            font-weight: bold;
+        }
+
+        /* ✨ شريط التنقل الموحد - نسخة طبق الأصل من "رأيك يهمنا" ✨ */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 1rem;
+            background: var(--c2);
+        }
+
+        .navbar a {
+            text-decoration: none; 
+            background: var(--c4);
+            color: var(--c1);
+            padding: 0.6rem 1rem; 
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background: var(--c1);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* تمييز زر إرشادات السلامة باللون الأبيض */
+        .active-page {
+            background: white !important;
+            color: var(--c1) !important;
+            box-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        .container { padding: 2rem; max-width: 1000px; margin: auto; }
+
+        .safety-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .safety-header h1 {
+            color: var(--c1);
+            font-size: 2.5rem;
+            border-bottom: 4px solid var(--c3);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        .dark .safety-header h1 { color: var(--c4); }
+
+        .section {
+            margin-bottom: 2.5rem;
+            background: var(--section-bg);
+            padding: 2rem;
+            border-radius: 20px;
+            border-right: 8px solid var(--c3);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .section h2 {
+            color: var(--c2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .dark .section h2 { color: var(--c4); }
+
+        .section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .section ul li {
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--c3);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .section ul li::before {
+            content: "🛡️";
+            margin-left: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--c1);
+            color: white;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .section { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body onload="initLanguage()">
+
+<header>
+    <div class="logo">
+        <img src="logo.png" alt="Logo">
+        <h3 data-ar="نادي رواد العلوم - مدرسة كفر الماء الثانوية الشاملة للبنات" data-en="Science Pioneers Club">نادي رواد العلوم - مدرسة كفر الماء</h3>
+    </div>
+    <div class="controls">
+        <button onclick="toggleLang()">EN</button>
+        <button onclick="toggleDark()">🌙</button>
+        <button onclick="fontSize(1)">A+</button>
+        <button onclick="fontSize(-1)">A-</button>
+    </div>
+</header>
+
+<div class="navbar">
+    <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+    <a href="lab_friends.html" data-ar=" صديقات المختبر" data-en="Lab Friends Club">نادي صديقات المختبر</a>
+    <a href="gallery.html" data-ar="معرض الصور" data-en="Gallery">معرض الصور</a>
+    <a href="tools.html" data-ar="الأدوات المخبرية" data-en="Lab Tools">الأدوات المخبرية</a>
+    <a href="safety.html" class="active-page" data-ar="إرشادات السلامة" data-en="Safety">إرشادات السلامة</a>
+    <a href="feedback.html" data-ar="رأيك يهمنا" data-en="Feedback">رأيك يهمنا</a>
+</div>
+
+<div class="container">
+    <div class="safety-header">
+        <h1 data-ar="إرشادات السلامة في المختبرات" data-en="Laboratory Safety Guidelines">إرشادات السلامة في المختبرات</h1>
+    </div>
+
+    <div class="section">
+        <h2 data-ar="⚡ السلامة في مختبر الفيزياء" data-en="⚡ Physics Lab Safety">⚡ السلامة في مختبر الفيزياء</h2>
+        <ul>
+            <li data-ar="التأكد من جفاف اليدين تماماً قبل لمس القوابس الكهربائية." data-en="Ensure hands are completely dry before touching electrical plugs."></li>
+            <li data-ar="فحص الأسلاك الكهربائية والتأكد من عدم وجود أجزاء مكشوفة." data-en="Check electrical wires and ensure there are no exposed parts."></li>
+            <li data-ar="عدم تشغيل أي دائرة كهربائية إلا بعد مراجعة المعلم." data-en="Do not turn on any electrical circuit until reviewed by the teacher."></li>
+            <li data-ar="الحذر عند التعامل مع الأجهزة الساخنة والمصابيح القوية." data-en="Be careful when handling hot devices and strong lamps."></li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2 data-ar="🧪 السلامة في مختبر الكيمياء" data-en="🧪 Chemistry Lab Safety">🧪 السلامة في مختبر الكيمياء</h2>
+        <ul>
+            <li data-ar="ارتداء المئزر الواقي والنظارات والقفازات طوال وقت التجربة." data-en="Wear lab coat, goggles, and gloves throughout the experiment."></li>
+            <li data-ar="يمنع تذوق أو شم المواد الكيميائية بشكل مباشر." data-en="Prohibited to taste or smell chemicals directly."></li>
+            <li data-ar="عند تخفيف الأحماض، يضاف الحمض إلى الماء ببطء شديد." data-en="When diluting acids, add acid to water very slowly."></li>
+            <li data-ar="التخلص من البقايا الكيميائية في الأماكن المخصصة وليس في الحوض." data-en="Dispose of chemical residues in designated areas, not the sink."></li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2 data-ar="🚨 إجراءات الطوارئ" data-en="🚨 Emergency Procedures">🚨 إجراءات الطوارئ</h2>
+        <ul>
+            <li data-ar="الإبلاغ الفوري للمعلم عن أي حادث أو كسر زجاجي." data-en="Immediately report any accident or broken glass to the teacher."></li>
+            <li data-ar="معرفة موقع طفاية الحريق وبطانية الحريق وكيفية استخدامها." data-en="Know the location of the fire extinguisher and how to use it."></li>
+            <li data-ar="في حال ملامسة مادة كيميائية للعين، تغسل بالماء فوراً لمدة 15 دقيقة." data-en="If a chemical touches the eye, wash immediately with water for 15 minutes."></li>
+        </ul>
+    </div>
+</div>
+
+<footer>
+    © 2026 مدرسة كفر الماء الثانوية الشاملة للبنات
+</footer>
+
+<script>
+    let lang = 'ar';
+    function initLanguage() { updateTexts(); }
+    function toggleLang() {
+        lang = (lang === 'ar') ? 'en' : 'ar';
+        updateTexts();
+    }
+    function updateTexts() {
+        document.querySelectorAll('[data-ar]').forEach(el => {
+            el.innerText = el.getAttribute('data-' + lang);
+        });
+        document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    }
+
+    function toggleDark() { document.body.classList.toggle("dark"); }
+
+    let baseSize = 16;
+    function fontSize(change) {
+        baseSize += change;
+        document.documentElement.style.fontSize = baseSize + "px";
+    }
+</script>
+
+</body>
+</html>

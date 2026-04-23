@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع نادي رواد العلوم - مدرسة كفر الماء الثانوية الشاملة للبنات</title>
+
+    <style>
+        :root {
+            --c1: #0A1931;
+            --c2: #1A3D63;
+            --c3: #4A7FA7;
+            --c4: #B3CFE5;
+            --c5: #F6FAFD;
+            --text-color: #222;
+            --section-bg: #e3f2fd; 
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            background: var(--c5);
+            color: var(--text-color);
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .dark {
+            --c5: #111;
+            --text-color: #eee;
+            --section-bg: #1e2a38;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: var(--c1);
+            color: white;
+        }
+
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo img { width: 3.2rem; height: 3.2rem; border-radius: 50%; }
+
+        .controls button {
+            margin: 0.2rem;
+            padding: 0.5rem 0.7rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: var(--c4);
+            font-weight: bold;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            padding: 1rem;
+            background: var(--c2);
+        }
+
+        /* تعديل حجم الخط هنا */
+        .navbar a {
+            text-decoration: none; 
+            background: var(--c4);
+            color: var(--c1);
+            padding: 0.7rem 1.1rem; 
+            border-radius: 25px;
+            font-size: 1rem; /* تم تصغير الخط هنا */
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .navbar a:hover {
+            background: var(--c1);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 75vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .slides-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            z-index: -2;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .slides-container img.active { opacity: 1; }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: -1;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            margin-bottom: 1rem;
+        }
+
+        .hero-btn {
+            padding: 0.8rem 2.5rem;
+            font-size: 1.1rem;
+            background: var(--c4);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover { background: white; transform: scale(1.05); }
+
+        .container { padding: 2rem; }
+
+        .section {
+            margin: 2.5rem auto;
+            max-width: 850px;
+            background: var(--section-bg);
+            padding: 2.5rem;
+            border-radius: 30px;
+            border: 4px solid var(--c3); 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15); 
+            text-align: center;
+            transition: 0.4s;
+        }
+
+        .dark .section {
+            border: 4px solid var(--c3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .section h2 {
+            color: var(--c1);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .dark .section h2 { color: var(--c4); }
+
+        .section p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        @keyframes slideInFromLeft {
+            0% { transform: translateX(-150px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        .section img {
+            width: 220px;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            border: 4px solid white;
+            animation: slideInFromLeft 1.2s ease-out forwards;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--c1);
+            color: white;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2rem; }
+            .hero-slider { height: 60vh; }
+        }
+    </style>
+</head>
+<body onload="initLanguage()">
+
+<header>
+    <div class="logo">
+        <img src="logo.png" alt="Logo">
+        <h3 data-ar="نادي رواد العلوم - مدرسة كفر الماء الثانوية الشاملة للبنات" data-en="Science Pioneers Club">نادي رواد العلوم - مدرسة كفر الماء</h3>
+    </div>
+    <div class="controls">
+        <button onclick="toggleLang()">EN</button>
+        <button onclick="toggleDark()">🌙</button>
+        <button onclick="fontSize(1)">A+</button>
+        <button onclick="fontSize(-1)">A-</button>
+    </div>
+</header>
+
+<div class="navbar">
+    <a href="lab_friends.html" data-ar=" صديقات المختبر" data-en="Lab Friends Club">نادي صديقات المختبر</a>
+    <a href="gallery.html" data-ar="معرض الصور" data-en="Gallery & Tools">معرض الصور</a>
+    <a href="tools.html" data-ar="الادوات المخبرية" data-en="Lab Tools">الادوات المخبرية</a>
+    <a href="safety.html" data-ar="ارشادات السلامة العامة" data-en="Safety">ارشادات السلامة العامة</a>
+    <a href="feedback.html" data-ar="رأيك يهمنا" data-en="Feedback">رأيك يهمنا</a>
+</div>
+
+<div class="hero-slider">
+    <div class="slides-container" id="mainSlider">
+        <img src="66.jpg" class="active"> 
+        <img src="3.jpg"> 
+        <img src="88.jpg"> 
+    </div>
+    <div class="hero-overlay"></div> 
+    <div class="hero-content">
+        <h1 data-ar="مرحباً بكم في نادي رواد العلوم" data-en="Welcome to Science Pioneers">مرحباً بكم في نادي رواد العلوم</h1>
+       
+    </div>
+</div>
+
+<div class="container">
+    <div class="section">
+        <img src="99.jpg" alt="Vision">
+        <h2 data-ar="الرؤية" data-en="Vision">الرؤية</h2>
+        <p data-ar="أن تكون مختبرات العلوم بيئة تعليمية رائدة تعمل على تنمية مهارات التفكير العلمي والابداع وتربط المعرفة النظرية بالتطبيق العملي بما يواكب التطور العلمي ويخدم المجتمع." 
+           data-en="To be a leading educational environment that develops scientific thinking and creativity skills."></p>
+    </div>
+
+    <div class="section">
+        <img src="77.jpg" alt="Mission">
+        <h2 data-ar="الرسالة" data-en="Mission">الرسالة</h2>
+        <p data-ar="توفير بيئة مخبرية آمنة ومحفزة تدعم التعلم النشط وتمكن الطلبة من إجراء التجارب والاستقصاء العلمي باستخدام وسائل وتقنيات حديثة لتنمية مهارات التفكير الناقد وحل المشكلات." 
+           data-en="Providing a safe and stimulating laboratory environment that supports active learning."></p>
+    </div>
+</div>
+
+<footer>
+    © 2026 جميع الحقوق محفوظة - مدرسة كفر الماء الثانوية الشاملة للبنات
+</footer>
+
+<script>
+    let lang = 'ar';
+    function initLanguage() { updateTexts(); }
+    function toggleLang() {
+        lang = (lang === 'ar') ? 'en' : 'ar';
+        updateTexts();
+    }
+    function updateTexts() {
+        document.querySelectorAll('[data-ar]').forEach(el => {
+            el.innerText = el.getAttribute('data-' + lang);
+        });
+        document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    }
+
+    function toggleDark() { document.body.classList.toggle("dark"); }
+
+    let baseSize = 16;
+    function fontSize(change) {
+        baseSize += change;
+        document.documentElement.style.fontSize = baseSize + "px";
+    }
+
+    let currentIdx = 0;
+    const allSlides = document.querySelectorAll('#mainSlider img');
+    function changeSlide() {
+        if(allSlides.length === 0) return;
+        allSlides[currentIdx].classList.remove('active');
+        currentIdx = (currentIdx + 1) % allSlides.length;
+        allSlides[currentIdx].classList.add('active');
+    }
+    setInterval(changeSlide, 4000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض الصور - نادي رواد العلوم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --c1: #0A1931;
+            --c2: #1A3D63;
+            --c3: #4A7FA7;
+            --c4: #B3CFE5;
+            --c5: #F6FAFD;
+            --text-color: #222;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            background: var(--c5);
+            color: var(--text-color);
+            transition: 0.3s;
+        }
+
+        .dark {
+            --c5: #111;
+            --text-color: #eee;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: var(--c1);
+            color: white;
+            z-index: 10;
+        }
+
+        .logo { display: flex; align-items: center; gap: 0.6rem; }
+        .logo img { width: 3.2rem; height: 3.2rem; border-radius: 50%; }
+
+        .controls button {
+            margin: 0.2rem;
+            padding: 0.5rem 0.7rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: var(--c4);
+            font-weight: bold;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 1rem;
+            background: var(--c2);
+        }
+
+        .navbar a {
+            text-decoration: none;
+            background: var(--c4);
+            color: var(--c1);
+            padding: 0.6rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background: var(--c1);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .active-page {
+            background: white !important;
+            color: var(--c1) !important;
+        }
+
+        .container { 
+            padding: 2rem; 
+            max-width: 1000px; 
+            margin: auto; 
+            text-align: center;
+        }
+
+        .gallery-header h1 {
+            color: var(--c1);
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+        }
+        .dark .gallery-header h1 { color: var(--c4); }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .lab-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 25px;
+            text-align: center;
+            border: 3px solid var(--c4);
+            transition: 0.3s;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .dark .lab-card { background: #1e2a38; border-color: var(--c3); }
+
+        .lab-card:hover { 
+            border-color: var(--c1); 
+            transform: translateY(-8px);
+            background: var(--c4);
+        }
+
+        .lab-title {
+            font-weight: bold;
+            color: var(--c1);
+            display: block;
+            font-size: 1.4rem;
+            margin-top: 15px;
+        }
+        .dark .lab-title { color: var(--c4); }
+
+        /* نافذة العرض (Slider) */
+        .slider-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.92);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slider-content {
+            position: relative;
+            width: 90%;
+            max-width: 850px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+        }
+
+        .close-slider {
+            position: absolute;
+            top: -45px;
+            right: 0;
+            background: none;
+            color: white;
+            border: 2px solid white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            z-index: 10001;
+        }
+
+        #sliderImg {
+            width: 100%;
+            max-height: 75vh;
+            border: 5px solid white;
+            border-radius: 12px;
+            object-fit: contain;
+            background: #111;
+        }
+
+        .slide-caption {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            background: rgba(0,0,0,0.5);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.8);
+            color: var(--c1);
+            border: none;
+            width: 45px;
+            height: 45px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border-radius: 50%;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .prev { right: -60px; } 
+        .next { left: -60px; }
+
+        @media (max-width: 980px) {
+            .prev { right: 10px; }
+            .next { left: 10px; }
+            .close-slider { right: 10px; }
+        }
+
+        footer { text-align: center; padding: 1.5rem; background: var(--c1); color: white; margin-top: 4rem; }
+    </style>
+</head>
+<body onload="initLanguage()">
+
+<header>
+    <div class="logo">
+        <img src="logo.png" alt="Logo">
+        <h3 data-ar="نادي رواد العلوم - مدرسة كفر الماء الثانويه للبنات" data-en="Science Pioneers Club">نادي رواد العلوم - مدرسة كفر الماء</h3>
+    </div>
+    <div class="controls">
+        <button onclick="toggleLang()">EN</button>
+        <button onclick="toggleDark()">🌙</button>
+        <button onclick="fontSize(1)">A+</button>
+        <button onclick="fontSize(-1)">A-</button>
+    </div>
+</header>
+
+<div class="navbar">
+    <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+    <a href="lab_friends.html" data-ar="صديقات المختبر" data-en="Lab Friends Club">نادي صديقات المختبر</a>
+    <a href="gallery.html" class="active-page" data-ar="معرض الصور" data-en="Photo Gallery">معرض الصور</a>
+    <a href="tools.html" data-ar="الأدوات المخبرية" data-en="Lab Tools">الأدوات المخبرية</a>
+    <a href="safety.html" data-ar="إرشادات السلامة" data-en="Safety">إرشادات السلامة</a>
+    <a href="feedback.html" data-ar="رأيك يهمنا" data-en="Feedback">رأيك يهمنا</a>
+</div>
+
+<div class="container">
+    <div class="gallery-header">
+        <h1 data-ar="معرض صور المختبرات" data-en="Labs Photo Gallery">معرض صور المختبرات</h1>
+    </div>
+
+    <div class="members-grid">
+        <div class="lab-card" onclick="openSlider('physEarth')">
+            <div style="font-size: 60px;">⚡🌍</div>
+            <span class="lab-title" data-ar="الفيزياء وعلوم الأرض" data-en="Physics & Earth Science">الفيزياء وعلوم الأرض</span>
+        </div>
+
+        <div class="lab-card" onclick="openSlider('chemBio')">
+            <div style="font-size: 60px;">🧪🔬</div>
+            <span class="lab-title" data-ar="الكيمياء والأحياء" data-en="Chemistry & Biology">الكيمياء والأحياء</span>
+        </div>
+
+        <div class="lab-card" onclick="openSlider('nuclear')">
+            <div style="font-size: 60px;">☢️🚀</div>
+            <span class="lab-title" data-ar="النشاطات النووية" data-en="Nuclear Activities">النشاطات النووية</span>
+        </div>
+    </div>
+</div>
+
+<div class="slider-overlay" id="sliderOverlay" onclick="closeSliderOuter(event)">
+    <div class="slider-content" onclick="event.stopPropagation()">
+        <button class="close-slider" onclick="closeSlider()">✕</button>
+        <button class="nav-btn next" onclick="changeSlide(1)">❮</button>
+        
+        <img id="sliderImg" src="" alt="Lab Image">
+        <div id="slideCaption" class="slide-caption"></div>
+
+        <button class="nav-btn prev" onclick="changeSlide(-1)">❯</button>
+    </div>
+</div>
+
+<footer>© 2026 مدرسة كفر الماء الثانوية الشاملة للبنات</footer>
+
+<script>
+    const galleryData = {
+        physEarth: [
+            { src: 'فيزياء8.jpg', desc: 'تجارب الكهرباء' },
+            { src: 'تنظيف.jpg', desc: 'تنظيف المختبر' },
+            { src: 'علوم.jpg', desc: 'تجارب علوم الأرض' },
+            { src: 'علوم2.jpg', desc: 'استكشاف الصخور' },
+            { src: 'علوم3.jpg', desc: 'نماذج جيولوجية' },
+            { src: 'فيزياء.jpg', desc: 'المختبر الفيزيائي' },
+            { src: 'فيزياء5.jpg', desc: 'تجارب الضوء' },
+            { src: 'فيزياء6.jpg', desc: 'تجارب الميكانيكا' },
+            { src: 'مشاركة.jpg', desc: 'عمل جماعي' },
+            { src: 'ترقيم.jpg', desc: 'ترقيم الأدوات' },
+            { src: 'برمجة.jpg', desc: 'برمجة الحساسات' },
+            { src: 'ترتيب.jpg', desc: 'ترتيب الخزائن' },
+            { src: 'زاوية مختبر الفيزياء.jpg', desc: 'زاوية الفيزياء' },
+            { src: 'التطبيق العملي داخل المختبر.jpg', desc: 'تطبيق عملي' },
+            { src: 'n.jpeg', desc: 'نشاط خارجي' },
+            { src: 'n4.jpeg', desc: 'فعالية علمية' },
+            { src: 'n9.jpeg', desc: 'تكريم الطالبات' },
+            { src: 'n6.jpeg', desc: 'لقطة متميزة' },
+            { src: 'n7.jpeg', desc: 'معرض العلوم' }
+        ],
+        chemBio: [
+            { src: 'احياء.jpg', desc: 'مختبر الأحياء' },
+            { src: 'a1.jpeg', desc: 'تجارب كيميائية' },
+            { src: 'a2.jpeg', desc: 'تحليل عينات' },
+            { src: 'a4.jpeg', desc: 'استخدام المجهر' },
+            { src: 'a5.jpeg', desc: 'تفاعل المحاليل' },
+            { src: 'a6.jpeg', desc: 'تشريح تعليمي' },
+            { src: 'a7.jpeg', desc: 'أدوات مخبرية' },
+            { src: 'a8.jpeg', desc: 'نتائج تجربة' },
+            { src: 'a9.jpeg', desc: 'عمل مخبري' },
+            { src: 'a3.jpeg', desc: 'بيئة المختبر' }
+        ],
+        nuclear: [
+            { src: 'nu.jpeg', desc: '   مشاركة المعلمة صفاء العوض في المعرض الوطني للعلوم النووي' },
+             { src: 'nu.jpeg', desc: '   مشاركة المعلمة صفاء العوض في المعرض الوطني للعلوم النووي' },
+            { src: 'nu2.jpeg', desc: 'مشاركة الطالبة المى شقيرات في المعرض الوطني للعلوم النووية' }
+        ]
+    };
+
+    let currentLab = '';
+    let currentIndex = 0;
+    let lang = 'ar';
+
+    function openSlider(labKey) {
+        currentLab = labKey;
+        currentIndex = 0;
+        updateSlider();
+        document.getElementById('sliderOverlay').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeSlider() {
+        document.getElementById('sliderOverlay').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    function closeSliderOuter(event) {
+        if(event.target.id === 'sliderOverlay') closeSlider();
+    }
+
+    function changeSlide(step) {
+        currentIndex += step;
+        const items = galleryData[currentLab];
+        if (currentIndex >= items.length) currentIndex = 0;
+        if (currentIndex < 0) currentIndex = items.length - 1;
+        updateSlider();
+    }
+
+    function updateSlider() {
+        const item = galleryData[currentLab][currentIndex];
+        const img = document.getElementById('sliderImg');
+        const caption = document.getElementById('slideCaption');
+
+        caption.innerText = item.desc || "";
+        img.src = item.src;
+    }
+
+    function initLanguage() { updateTexts(); }
+    function toggleLang() { 
+        lang = (lang === 'ar') ? 'en' : 'ar'; 
+        updateTexts(); 
+    }
+    function updateTexts() {
+        document.querySelectorAll('[data-ar]').forEach(el => {
+            el.innerText = el.getAttribute('data-' + lang);
+        });
+        document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    }
+    function toggleDark() { document.body.classList.toggle("dark"); }
+    let baseSize = 16;
+    function fontSize(change) { baseSize += change; document.documentElement.style.fontSize = baseSize + "px"; }
+</script>
+
+</body>
+</html>
